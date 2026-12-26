@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SUARA VAY — Portal Organisasi & CMS
 
-## Getting Started
+Portal web organisasi dan sistem manajemen konten (CMS) untuk **SUARA VAY**, dibangun menggunakan **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **shadcn/ui**, dan **Supabase** dengan identitas editorial **Marun (`#991B1B`)**, **Merah (`#DC2626`)**, **Navy (`#172554`)**, serta tipografi **Inter / Plus Jakarta Sans**.
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Portal Publik**:
+  - Beranda editorial (`/`) dengan headline unggulan, berita terbaru, artikel & opini, agenda terdekat, dan galeri dokumentasi.
+  - Profil Organisasi (`/profil`) untuk bagian *Tentang Organisasi*, *Sejarah*, *Visi*, *Misi*, dan *Informasi Organisasi*.
+  - Arsip & detail Berita (`/berita`, `/berita/[slug]`) dan Artikel (`/artikel`, `/artikel/[slug]`) dengan filter kategori.
+  - Galeri Media (`/galeri`, `/galeri/[slug]`) dengan dukungan foto dan embed YouTube.
+  - Agenda Kegiatan (`/agenda`, `/agenda/[slug]`) dan Pencarian (`/cari`).
+  - SEO dinamis via `sitemap.ts` dan `robots.ts` (membatasi indeks `/admin` dan `/api/`).
+- **Dashboard CMS (`/admin`)**:
+  - Autentikasi ketat berbasis pola singleton **Super Admin** (tanpa registrasi publik) dan guard server-side (`requireSuperAdmin()`).
+  - Ringkasan statistik konten dan aktivitas publikasi terakhir.
+  - CRUD Berita & Artikel dengan **Tiptap Rich Text Editor**, upload gambar ke Supabase Storage (`/api/upload`), status `draft`/`published`, penanda unggulan, dan SEO metadata.
+  - CRUD Kategori, Profil Organisasi, Album & Item Galeri Media, Agenda Kegiatan, Pengaturan Website (`site_settings`), serta Profil Administrator & ganti kata sandi.
+- **Keamanan & Data**:
+  - Skema 9 tabel (`admin_users`, `posts`, `categories`, `pages`, `media`, `galleries`, `gallery_items`, `events`, `site_settings`) dengan **Row-Level Security (RLS)** aktif.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Struktur Proyek (Ringkas)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/
+│   ├── (public)/          # Beranda, Profil, Berita, Artikel, Galeri, Agenda, Cari
+│   ├── admin/             # Login, Dashboard, Berita, Kategori, Profil, Galeri, Agenda, Pengaturan, Akun
+│   ├── api/upload/        # Endpoint unggah media ke Supabase Storage
+│   ├── robots.ts
+│   └── sitemap.ts
+├── components/
+│   ├── dashboard/         # AdminShell, RichTextEditor, ImageUploadField, form & tabel CMS
+│   └── public/            # PublicNavbar, PublicFooter, PostsArchiveView
+├── lib/
+│   ├── auth/              # requireSuperAdmin & helper autentikasi
+│   ├── cms/               # Server Actions (posts, categories, pages, galleries, events, settings, account)
+│   ├── supabase/          # Client & server Supabase helpers
+│   └── validations/       # Skema validasi Zod
+└── types/
+    └── database.ts
+supabase/
+└── migrations/            # Skema SQL, RLS policies, dan trigger pendukung
