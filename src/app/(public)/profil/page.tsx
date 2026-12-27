@@ -34,7 +34,7 @@ export default async function ProfilPage() {
           Profil Resmi
         </span>
         <h1 className="mt-1 text-3xl font-extrabold text-[#172554] sm:text-4xl">
-          Profil Organisasi SUARA VAY
+          Profil SUARA VAY
         </h1>
       </div>
 
