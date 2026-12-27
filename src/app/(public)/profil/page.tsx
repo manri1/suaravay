@@ -6,17 +6,17 @@ import type { PageContent } from "@/types/database";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Profil Organisasi",
+  title: "Profil VAY",
   description:
-    "Tentang organisasi, sejarah, visi, misi, dan informasi resmi SUARA VAY.",
+    "Tentang VAY, sejarah, visi, misi, dan informasi resmi SUARA VAY.",
 };
 
 const SECTIONS: Array<{ slug: PageContent["slug"]; fallbackTitle: string }> = [
-  { slug: "tentang", fallbackTitle: "Tentang Organisasi" },
+  { slug: "tentang", fallbackTitle: "Tentang VAY" },
   { slug: "sejarah", fallbackTitle: "Sejarah" },
   { slug: "visi", fallbackTitle: "Visi" },
   { slug: "misi", fallbackTitle: "Misi" },
-  { slug: "informasi", fallbackTitle: "Informasi Organisasi" },
+  { slug: "informasi", fallbackTitle: "Informasi VAY" },
 ];
 
 export default async function ProfilPage() {

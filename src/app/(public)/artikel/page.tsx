@@ -7,8 +7,8 @@ import { PostsArchiveView } from "@/components/public/PostsArchiveView";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Berita Terbaru",
-  description: "Kumpulan berita resmi dan laporan terkini dari SUARA VAY.",
+  title: "Artikel dan Opini",
+  description: "Kumpulan Artikel dan Opini terkini dari SUARA VAY.",
 };
 
 export default async function BeritaPage({
