@@ -29,7 +29,7 @@ export default async function AdminProfilPage() {
           </h1>
           <p className="text-sm text-slate-600">
             Kelola konten Tentang Organisasi, Sejarah, Visi, Misi, dan
-            Informasi Organisasi.
+            Informasi Suara VAY
           </p>
         </div>
 

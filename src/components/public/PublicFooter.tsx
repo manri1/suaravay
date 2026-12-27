@@ -37,7 +37,7 @@ export function PublicFooter({ settings }: PublicFooterProps) {
           <ul className="space-y-2 text-sm">
             <li>
               <Link href="/profil" className="hover:text-white">
-                Profil Organisasi
+                Profil VAY
               </Link>
             </li>
             <li>

@@ -26,7 +26,7 @@ export default async function AgendaPage() {
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
       <div className="border-b-2 border-[#172554] pb-4">
         <span className="text-xs font-bold uppercase tracking-wider text-[#991B1B]">
-          Kalender Organisasi
+          Kalender
         </span>
         <h1 className="mt-1 text-3xl font-extrabold text-[#172554] sm:text-4xl">
           Agenda Kegiatan
