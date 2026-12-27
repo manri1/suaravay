@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, Geist } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -49,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={cn(inter.variable, plusJakartaSans.variable, "font-sans", geist.variable)}>
+    <html lang="id" className={cn(inter.variable, plusJakartaSans.variable, "font-sans")}>
       <body className="min-h-screen bg-white text-slate-900 antialiased">
         {children}
         <Toaster position="top-right" richColors closeButton />

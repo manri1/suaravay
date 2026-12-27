@@ -28,11 +28,13 @@ export default async function AdminAgendaPage() {
             Kelola jadwal kegiatan, lokasi, poster, dan status publikasi.
           </p>
         </div>
-        <Button asChild className="bg-[#991B1B] hover:bg-[#DC2626] text-white">
-          <Link href="/admin/agenda/baru">
-            <Plus className="mr-2 h-4 w-4" />
-            Tambah Agenda
-          </Link>
+        <Button
+          nativeButton={false}
+          render={<Link href="/admin/agenda/baru" />}
+          className="bg-[#991B1B] hover:bg-[#DC2626] text-white"
+        >
+          <Plus className="mr-2 h-4 w-4" />
+          Tambah Agenda
         </Button>
       </div>
 

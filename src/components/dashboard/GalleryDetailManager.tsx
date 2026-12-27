@@ -69,11 +69,14 @@ export function GalleryDetailManager({
 
   return (
     <div className="space-y-6">
-      <Button asChild variant="outline" size="sm">
-        <Link href="/admin/galeri">
-          <ArrowLeft className="mr-1.5 h-4 w-4" />
-          Kembali ke Daftar Album
-        </Link>
+      <Button
+        nativeButton={false}
+        render={<Link href="/admin/galeri" />}
+        variant="outline"
+        size="sm"
+      >
+        <ArrowLeft className="mr-1.5 h-4 w-4" />
+        Kembali ke Daftar Album
       </Button>
 
       {/* Edit Meta Album */}

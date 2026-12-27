@@ -48,11 +48,13 @@ export default async function AdminBeritaPage({
             Kelola publikasi berita, artikel opini, status draft, dan unggulan.
           </p>
         </div>
-        <Button asChild className="bg-[#991B1B] hover:bg-[#DC2626] text-white">
-          <Link href="/admin/berita/baru">
-            <Plus className="mr-2 h-4 w-4" />
-            Tambah Konten
-          </Link>
+        <Button
+          nativeButton={false}
+          render={<Link href="/admin/berita/baru" />}
+          className="bg-[#991B1B] hover:bg-[#DC2626] text-white"
+        >
+          <Plus className="mr-2 h-4 w-4" />
+          Tambah Konten
         </Button>
       </div>
 

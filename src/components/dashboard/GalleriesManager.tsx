@@ -200,23 +200,28 @@ export function GalleriesManager({ initialGalleries }: GalleriesManagerProps) {
                 </div>
 
                 <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                  <Button asChild variant="outline" size="sm">
-                    <Link href={`/admin/galeri/${gal.id}`}>
-                      <FolderOpen className="mr-1.5 h-3.5 w-3.5" />
-                      Kelola Item
-                    </Link>
+                  <Button
+                    nativeButton={false}
+                    render={<Link href={`/admin/galeri/${gal.id}`} />}
+                    variant="outline"
+                    size="sm"
+                  >
+                    <FolderOpen className="mr-1.5 h-3.5 w-3.5" />
+                    Kelola Item
                   </Button>
 
                   <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="text-red-600 hover:text-red-700"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                    <AlertDialogTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="text-red-600 hover:text-red-700"
+                        />
+                      }
+                    >
+                      <Trash2 className="h-4 w-4" />
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                       <AlertDialogHeader>

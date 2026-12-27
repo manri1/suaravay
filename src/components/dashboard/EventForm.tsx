@@ -55,11 +55,14 @@ export function EventForm({ initialEvent }: EventFormProps) {
   return (
     <form action={handleSubmit} className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Button asChild variant="outline" size="sm">
-          <Link href="/admin/agenda">
-            <ArrowLeft className="mr-1.5 h-4 w-4" />
-            Kembali ke Daftar Agenda
-          </Link>
+        <Button
+          nativeButton={false}
+          render={<Link href="/admin/agenda" />}
+          variant="outline"
+          size="sm"
+        >
+          <ArrowLeft className="mr-1.5 h-4 w-4" />
+          Kembali ke Daftar Agenda
         </Button>
 
         <Button

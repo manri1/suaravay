@@ -66,11 +66,14 @@ export function PostForm({ categories, initialPost }: PostFormProps) {
       className="space-y-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Button asChild variant="outline" size="sm">
-          <Link href="/admin/berita">
-            <ArrowLeft className="mr-1.5 h-4 w-4" />
-            Kembali ke Daftar
-          </Link>
+        <Button
+          nativeButton={false}
+          render={<Link href="/admin/berita" />}
+          variant="outline"
+          size="sm"
+        >
+          <ArrowLeft className="mr-1.5 h-4 w-4" />
+          Kembali ke Daftar
         </Button>
 
         <div className="flex items-center gap-2">
